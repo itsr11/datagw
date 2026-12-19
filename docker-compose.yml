@@ -1,0 +1,63 @@
+services:
+  app:
+    build: .
+    container_name: datagw-app
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-8000}:8000"
+    env_file:
+      - .env
+    environment:
+      DB_CONNECTION: pgsql
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_DATABASE: ${DB_DATABASE:-datagw}
+      DB_USERNAME: ${DB_USERNAME:-datagw}
+      DB_PASSWORD: ${DB_PASSWORD:-secret_change_me}
+      QUEUE_CONNECTION: database
+      CACHE_STORE: database
+    volumes:
+      - datagw_private_storage:/app/storage/app/private
+    depends_on:
+      db:
+        condition: service_healthy
+
+  scheduler:
+    build: .
+    container_name: datagw-scheduler
+    restart: unless-stopped
+    command: ["sh", "-c", "php artisan schedule:work"]
+    env_file:
+      - .env
+    environment:
+      DB_CONNECTION: pgsql
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_DATABASE: ${DB_DATABASE:-datagw}
+      DB_USERNAME: ${DB_USERNAME:-datagw}
+      DB_PASSWORD: ${DB_PASSWORD:-secret_change_me}
+    volumes:
+      - datagw_private_storage:/app/storage/app/private
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:16-alpine
+    container_name: datagw-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_DATABASE:-datagw}
+      POSTGRES_USER: ${DB_USERNAME:-datagw}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-secret_change_me}
+    volumes:
+      - datagw_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-datagw}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  datagw_private_storage:
+  datagw_pgdata:

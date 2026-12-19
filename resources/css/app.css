@@ -1,0 +1,156 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/plus-jakarta-sans';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+@import '@fontsource/ibm-plex-mono/600.css';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+@source '../js/**/*.js';
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    --color-obsidian: #090D16;
+    --color-obsidian-light: #0F172A;
+    --color-obsidian-card: rgba(15, 23, 42, 0.72);
+    --color-emerald-brand: #10B981;
+    --color-emerald-deep: #059669;
+    --color-cyan-glow: #38BDF8;
+}
+
+:root {
+    --dg-accent: #10B981;
+    --dg-accent-hover: #059669;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Subtle cryptographic grid background for Obsidian Landing Page */
+.bg-crypto-grid {
+    background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+    background-size: 48px 48px;
+}
+
+/* Frosted glass card for Dark Obsidian surfaces */
+.dg-glass {
+    background: rgba(15, 23, 42, 0.68);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+/* Scroll reveal helper */
+.dg-reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dg-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ===== Landing v2: Aurora, Marquee, Noise, Tilt ===== */
+.dg-aurora {
+    background:
+        radial-gradient(40% 50% at 20% 20%, rgba(16, 185, 129, 0.22), transparent 70%),
+        radial-gradient(35% 45% at 80% 10%, rgba(56, 189, 248, 0.16), transparent 70%),
+        radial-gradient(45% 55% at 50% 90%, rgba(99, 102, 241, 0.12), transparent 70%);
+    filter: blur(20px);
+    animation: dg-aurora-shift 18s ease-in-out infinite alternate;
+}
+
+@keyframes dg-aurora-shift {
+    0% { transform: translate3d(0, 0, 0) scale(1); }
+    50% { transform: translate3d(-2%, 2%, 0) scale(1.05); }
+    100% { transform: translate3d(2%, -1%, 0) scale(1.02); }
+}
+
+.dg-noise {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.5'/></svg>");
+    opacity: 0.06;
+    mix-blend-mode: overlay;
+}
+
+.dg-fade-mask {
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 40%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 40%, transparent 100%);
+}
+
+.dg-marquee {
+    display: flex;
+    width: max-content;
+    animation: dg-marquee 32s linear infinite;
+}
+
+@keyframes dg-marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+.dg-marquee-mask {
+    mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+}
+
+.dg-gradient-border {
+    position: relative;
+}
+
+.dg-gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(140deg, rgba(16, 185, 129, 0.6), rgba(148, 163, 184, 0.08) 40%, rgba(56, 189, 248, 0.45));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+}
+
+.dg-tilt {
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    transform-style: preserve-3d;
+}
+
+.dg-scan {
+    background: linear-gradient(to bottom, transparent, rgba(16, 185, 129, 0.35), transparent);
+    animation: dg-scan 3.2s ease-in-out infinite;
+}
+
+@keyframes dg-scan {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(400%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    .dg-aurora,
+    .dg-marquee,
+    .dg-scan {
+        animation: none !important;
+    }
+    .dg-tilt {
+        transform: none !important;
+    }
+    .dg-reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+    [data-parallax] {
+        transform: none !important;
+    }
+}
